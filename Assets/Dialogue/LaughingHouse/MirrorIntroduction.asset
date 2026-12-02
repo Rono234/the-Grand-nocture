@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a83368a52bd204658bb32cea56fd09f9, type: 3}
+  m_Name: MirrorIntroduction
+  m_EditorClassIdentifier: Assembly-CSharp::GrandNocturne.Dialogue.DialogueSequence
+  dialogueId: laughing_house.mirror_introduction
+  entries:
+  - narration: 0
+    speakerName: Vesper
+    text: Welcome, Professor! I have prepared a little exercise especially for you.
+    portrait: {fileID: 1977005101257170084, guid: 2bad891d3fb3e4fccbbf54d6628f73a5, type: 3}
+    speakerNameColor: {r: 0.8392157, g: 0.15294118, b: 0.24313726, a: 1}
+    nextEntryIndex: -1
+    choices: []
+    completionEventId: mirror.welcome.completed
+  - narration: 0
+    speakerName: Vesper
+    text: Observation, interpretation, deduction. All terribly familiar things, I should imagine.
+    portrait: {fileID: 1977005101257170084, guid: 2bad891d3fb3e4fccbbf54d6628f73a5, type: 3}
+    speakerNameColor: {r: 0.8392157, g: 0.15294118, b: 0.24313726, a: 1}
+    nextEntryIndex: -1
+    choices: []
+    completionEventId: 
+  - narration: 1
+    speakerName: 
+    text: The mirror's surface seemed to ripple beneath the dim light.
+    portrait: {fileID: 0}
+    speakerNameColor: {r: 1, g: 1, b: 1, a: 1}
+    nextEntryIndex: -1
+    choices: []
+    completionEventId: 
+  - narration: 0
+    speakerName: Vesper
+    text: Tell me. What do you see?
+    portrait: {fileID: 1977005101257170084, guid: 2bad891d3fb3e4fccbbf54d6628f73a5, type: 3}
+    speakerNameColor: {r: 0.8392157, g: 0.15294118, b: 0.24313726, a: 1}
+    nextEntryIndex: -1
+    choices:
+    - text: My own reflection.
+      nextEntryIndex: 4
+      completionEventId: mirror.choice.reflection
+    - text: Something that should not be there.
+      nextEntryIndex: 5
+      completionEventId: mirror.choice.impossible
+    completionEventId: 
+  - narration: 0
+    speakerName: Vesper
+    text: How reassuringly ordinary. I wonder how long that shall last.
+    portrait: {fileID: 1977005101257170084, guid: 2bad891d3fb3e4fccbbf54d6628f73a5, type: 3}
+    speakerNameColor: {r: 0.8392157, g: 0.15294118, b: 0.24313726, a: 1}
+    nextEntryIndex: -2
+    choices: []
+    completionEventId: mirror.branch.ordinary.completed
+  - narration: 0
+    speakerName: Vesper
+    text: Oh, splendid! Perhaps you were paying attention after all.
+    portrait: {fileID: 1977005101257170084, guid: 2bad891d3fb3e4fccbbf54d6628f73a5, type: 3}
+    speakerNameColor: {r: 0.8392157, g: 0.15294118, b: 0.24313726, a: 1}
+    nextEntryIndex: -2
+    choices: []
+    completionEventId: mirror.branch.observant.completed
