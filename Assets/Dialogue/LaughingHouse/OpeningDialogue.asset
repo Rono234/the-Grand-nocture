@@ -1,0 +1,112 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a83368a52bd204658bb32cea56fd09f9, type: 3}
+  m_Name: OpeningDialogue
+  m_EditorClassIdentifier: Assembly-CSharp::GrandNocturne.Dialogue.DialogueSequence
+  dialogueId: dialogue.laughing_house_opening
+  entries:
+  - narration: 1
+    speakerName: 
+    text: The entrance to the Laughing House bore little resemblance to the cheerful attraction I had visited earlier that afternoon.
+    portrait: {fileID: 0}
+    speakerNameColor: {r: 0.9137255, g: 0.8666667, b: 0.78039217, a: 1}
+    nextEntryIndex: -1
+    choices: []
+    completionEventId: 
+  - narration: 1
+    speakerName: 
+    text: Its painted faces had been swallowed by darkness, and the laughter beyond its curtains seemed to belong to no particular person.
+    portrait: {fileID: 0}
+    speakerNameColor: {r: 0.9137255, g: 0.8666667, b: 0.78039217, a: 1}
+    nextEntryIndex: -1
+    choices: []
+    completionEventId: 
+  - narration: 0
+    speakerName: Vesper
+    text: Professor! How delightful. I was beginning to worry that you had lost your nerve.
+    portrait: {fileID: 0}
+    speakerNameColor: {r: 0.8392157, g: 0.15294118, b: 0.24313726, a: 1}
+    nextEntryIndex: -1
+    choices: []
+    completionEventId: 
+  - narration: 0
+    speakerName: Historian
+    text: I wasn't aware that you were expecting me specifically.
+    portrait: {fileID: 0}
+    speakerNameColor: {r: 0.9137255, g: 0.8666667, b: 0.78039217, a: 1}
+    nextEntryIndex: -1
+    choices: []
+    completionEventId: 
+  - narration: 0
+    speakerName: Vesper
+    text: Oh, but of course. Passion is such a difficult thing to disguise.
+    portrait: {fileID: 0}
+    speakerNameColor: {r: 0.8392157, g: 0.15294118, b: 0.24313726, a: 1}
+    nextEntryIndex: -1
+    choices: []
+    completionEventId: 
+  - narration: 0
+    speakerName: Vesper
+    text: I understand you have spent a great many years searching for things that sensible people insist do not exist.
+    portrait: {fileID: 0}
+    speakerNameColor: {r: 0.8392157, g: 0.15294118, b: 0.24313726, a: 1}
+    nextEntryIndex: -1
+    choices: []
+    completionEventId: 
+  - narration: 0
+    speakerName: Vesper
+    text: Tonight, I thought we might put that rather expensive education of yours to good use.
+    portrait: {fileID: 0}
+    speakerNameColor: {r: 0.8392157, g: 0.15294118, b: 0.24313726, a: 1}
+    nextEntryIndex: -1
+    choices: []
+    completionEventId: 
+  - narration: 0
+    speakerName: Historian
+    text: What exactly am I supposed to do?
+    portrait: {fileID: 0}
+    speakerNameColor: {r: 0.9137255, g: 0.8666667, b: 0.78039217, a: 1}
+    nextEntryIndex: -1
+    choices: []
+    completionEventId: 
+  - narration: 0
+    speakerName: Vesper
+    text: Find your way out.
+    portrait: {fileID: 0}
+    speakerNameColor: {r: 0.8392157, g: 0.15294118, b: 0.24313726, a: 1}
+    nextEntryIndex: -1
+    choices: []
+    completionEventId: 
+  - narration: 0
+    speakerName: Historian
+    text: That's all?
+    portrait: {fileID: 0}
+    speakerNameColor: {r: 0.9137255, g: 0.8666667, b: 0.78039217, a: 1}
+    nextEntryIndex: -1
+    choices: []
+    completionEventId: 
+  - narration: 0
+    speakerName: Vesper
+    text: Good heavens, Professor. Were you expecting a written examination?
+    portrait: {fileID: 0}
+    speakerNameColor: {r: 0.8392157, g: 0.15294118, b: 0.24313726, a: 1}
+    nextEntryIndex: -1
+    choices: []
+    completionEventId: 
+  - narration: 0
+    speakerName: Vesper
+    text: Do come in. And remember... Try not to believe everything you see.
+    portrait: {fileID: 0}
+    speakerNameColor: {r: 0.8392157, g: 0.15294118, b: 0.24313726, a: 1}
+    nextEntryIndex: -2
+    choices: []
+    completionEventId: 

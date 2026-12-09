@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using GrandNocturne.Progression;
 using UnityEngine;
 
 namespace GrandNocturne.Dialogue
@@ -51,10 +52,23 @@ namespace GrandNocturne.Dialogue
         [SerializeField] private int nextEntryIndex = -1;
         [Tooltip("Optional ID raised when this choice is selected.")]
         [SerializeField] private string completionEventId;
+        [Tooltip("All conditions must be met for this choice to appear.")]
+        [SerializeField] private List<GameStateCondition> requiredConditions = new();
+        [Tooltip("Optional threshold across a specific set of evidence clues.")]
+        [SerializeField] private GameStateEvidenceRequirement evidenceRequirement = new();
 
         public string Text => text;
         public int NextEntryIndex => nextEntryIndex;
         public string CompletionEventId => completionEventId;
+
+        public bool IsAvailable(GameState gameState)
+        {
+            foreach (GameStateCondition condition in requiredConditions)
+            {
+                if (!condition.IsMet(gameState)) return false;
+            }
+            return evidenceRequirement == null || evidenceRequirement.IsMet(gameState);
+        }
     }
 }
 

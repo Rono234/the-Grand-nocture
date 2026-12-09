@@ -22,6 +22,8 @@ namespace GrandNocturne.Interaction
         [SerializeField] private UnityEvent onInspectionClosed = new();
 
         public bool IsInspectionVisible { get; private set; }
+        private Interactable currentInteractable;
+        private string movementPrompt;
 
         private void Awake()
         {
@@ -50,13 +52,36 @@ namespace GrandNocturne.Interaction
                 return;
             }
 
-            promptText.text = $"{keyLabel} — {interactable.InteractionPrompt} {interactable.DisplayName}.";
-            SetGroupVisible(promptGroup, true, false);
+            currentInteractable = interactable;
+            RefreshPrompt();
         }
 
         public void HidePrompt()
         {
-            SetGroupVisible(promptGroup, false, false);
+            currentInteractable = null;
+            RefreshPrompt();
+        }
+
+        public void ShowMovementPrompt(string prompt)
+        {
+            movementPrompt = prompt;
+            RefreshPrompt();
+        }
+
+        public void HideMovementPrompt()
+        {
+            movementPrompt = string.Empty;
+            RefreshPrompt();
+        }
+
+        private void RefreshPrompt()
+        {
+            if (IsInspectionVisible) { SetGroupVisible(promptGroup, false, false); return; }
+            string inspect = currentInteractable == null ? string.Empty :
+                $"{keyLabel} — {currentInteractable.InteractionPrompt} {currentInteractable.DisplayName}";
+            promptText.text = string.IsNullOrEmpty(inspect) ? movementPrompt :
+                string.IsNullOrEmpty(movementPrompt) ? inspect : $"{inspect}\n{movementPrompt}";
+            SetGroupVisible(promptGroup, !string.IsNullOrEmpty(promptText.text), false);
         }
 
         public void ShowInspection(Interactable interactable)

@@ -48,9 +48,14 @@ MonoBehaviour:
     - text: My own reflection.
       nextEntryIndex: 4
       completionEventId: mirror.choice.reflection
+      requiredConditions: []
     - text: Something that should not be there.
       nextEntryIndex: 5
       completionEventId: mirror.choice.impossible
+      requiredConditions:
+      - valueType: 0
+        identifier: clue.empty_table
+        expectedValue: 1
     completionEventId: 
   - narration: 0
     speakerName: Vesper

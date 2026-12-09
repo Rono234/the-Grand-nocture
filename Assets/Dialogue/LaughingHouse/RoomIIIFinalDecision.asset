@@ -1,0 +1,111 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a83368a52bd204658bb32cea56fd09f9, type: 3}
+  m_Name: RoomIIIFinalDecision
+  m_EditorClassIdentifier: Assembly-CSharp::GrandNocturne.Dialogue.DialogueSequence
+  dialogueId: dialogue.room3.final_decision
+  entries:
+  - narration: 0
+    speakerName: Vesper
+    text: You have examined me quite thoroughly by now, haven't you, Professor?
+    portrait: {fileID: 0}
+    speakerNameColor: {r: 0.8392157, g: 0.15294118, b: 0.24313726, a: 1}
+    nextEntryIndex: -1
+    choices: []
+    completionEventId: 
+  - narration: 0
+    speakerName: Vesper
+    text: Go on, then. Indulge my curiosity.
+    portrait: {fileID: 0}
+    speakerNameColor: {r: 0.8392157, g: 0.15294118, b: 0.24313726, a: 1}
+    nextEntryIndex: -1
+    choices: []
+    completionEventId: 
+  - narration: 0
+    speakerName: Vesper
+    text: What must I become in your eyes?
+    portrait: {fileID: 0}
+    speakerNameColor: {r: 0.8392157, g: 0.15294118, b: 0.24313726, a: 1}
+    nextEntryIndex: -1
+    choices:
+    - text: A performer. A remarkably convincing one.
+      nextEntryIndex: 3
+      completionEventId: room3.final.performer
+      requiredConditions: []
+      evidenceRequirement:
+        clueIdentifiers: []
+        minimumMatches: 0
+    - text: The creature depicted in the historical accounts.
+      nextEntryIndex: 4
+      completionEventId: room3.final.monster
+      requiredConditions: []
+      evidenceRequirement:
+        clueIdentifiers: []
+        minimumMatches: 0
+    - text: I do not have enough evidence to determine what you are.
+      nextEntryIndex: 5
+      completionEventId: room3.final.unknown
+      requiredConditions: []
+      evidenceRequirement:
+        clueIdentifiers: []
+        minimumMatches: 0
+    - text: That is not for me to decide.
+      nextEntryIndex: 6
+      completionEventId: room3.final.recognition
+      requiredConditions:
+      - valueType: 0
+        identifier: VesperIdentityClue
+        expectedValue: 1
+      evidenceRequirement:
+        clueIdentifiers: []
+        minimumMatches: 0
+    completionEventId: 
+  - narration: 0
+    speakerName: Vesper
+    text: A performer! How delightfully ordinary. I suppose I should be grateful.
+    portrait: {fileID: 0}
+    speakerNameColor: {r: 0.8392157, g: 0.15294118, b: 0.24313726, a: 1}
+    nextEntryIndex: -1
+    choices: []
+    completionEventId: 
+  - narration: 0
+    speakerName: Vesper
+    text: Oh, how disappointing. All those centuries of scholarship, and still the same conclusion.
+    portrait: {fileID: 0}
+    speakerNameColor: {r: 0.8392157, g: 0.15294118, b: 0.24313726, a: 1}
+    nextEntryIndex: -1
+    choices: []
+    completionEventId: 
+  - narration: 0
+    speakerName: Vesper
+    text: Still collecting evidence, are we? Such a wonderfully persistent little creature.
+    portrait: {fileID: 0}
+    speakerNameColor: {r: 0.8392157, g: 0.15294118, b: 0.24313726, a: 1}
+    nextEntryIndex: -1
+    choices: []
+    completionEventId: 
+  - narration: 0
+    speakerName: Vesper
+    text: ...Not for you to decide?
+    portrait: {fileID: 0}
+    speakerNameColor: {r: 0.8392157, g: 0.15294118, b: 0.24313726, a: 1}
+    nextEntryIndex: 7
+    choices: []
+    completionEventId: 
+  - narration: 0
+    speakerName: Vesper
+    text: What an unusual thing to say to someone whose entire existence depends upon precisely that.
+    portrait: {fileID: 0}
+    speakerNameColor: {r: 0.8392157, g: 0.15294118, b: 0.24313726, a: 1}
+    nextEntryIndex: -2
+    choices: []
+    completionEventId: 

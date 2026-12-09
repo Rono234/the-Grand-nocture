@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using GrandNocturne.Gameplay;
 using GrandNocturne.Interaction;
+using GrandNocturne.Progression;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
@@ -29,6 +30,7 @@ namespace GrandNocturne.Dialogue
         [SerializeField, Min(0f)] private float charactersPerSecond = 45f;
 
         [Header("Player Control")]
+        [SerializeField] private GameState gameState;
         [SerializeField] private TopDownPlayerController playerMovement;
         [SerializeField] private PlayerInteraction playerInteraction;
         [SerializeField] private InteractionUIController interactionUI;
@@ -54,6 +56,25 @@ namespace GrandNocturne.Dialogue
         public bool IsTyping => isTyping;
         public int CurrentEntryIndex => currentEntryIndex;
         public DialogueSequence CurrentSequence => currentSequence;
+        public DialogueEvent OnDialogueEvent => onDialogueEvent;
+        public UnityEvent OnDialogueEnded => onDialogueEnded;
+
+        public void SetAdvanceInputEnabled(bool isEnabled)
+        {
+            if (advanceAction == null)
+            {
+                return;
+            }
+
+            if (isEnabled)
+            {
+                advanceAction.Enable();
+            }
+            else
+            {
+                advanceAction.Disable();
+            }
+        }
 
         private void Awake()
         {
@@ -228,20 +249,32 @@ namespace GrandNocturne.Dialogue
             waitingForChoice = true;
             continueIndicator.SetActive(false);
 
+            int visibleChoiceNumber = 1;
             for (int index = 0; index < currentEntry.Choices.Count; index++)
             {
                 int choiceIndex = index;
                 DialogueChoice choice = currentEntry.Choices[index];
+                if (!choice.IsAvailable(gameState))
+                {
+                    continue;
+                }
+
                 UnityEngine.UI.Button button = Instantiate(choiceButtonPrefab, choiceContainer);
                 button.gameObject.SetActive(true);
-                button.GetComponentInChildren<TMP_Text>().text = $"{index + 1}.  {choice.Text}";
+                button.GetComponentInChildren<TMP_Text>().text = $"{visibleChoiceNumber}.  {choice.Text}";
                 button.onClick.AddListener(() => SelectChoice(choiceIndex));
                 choiceButtons.Add(button);
+                visibleChoiceNumber++;
             }
 
             if (choiceButtons.Count > 0)
             {
                 choiceButtons[0].Select();
+            }
+            else
+            {
+                waitingForChoice = false;
+                continueIndicator.SetActive(true);
             }
         }
 

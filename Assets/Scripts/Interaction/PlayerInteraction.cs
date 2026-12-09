@@ -17,6 +17,7 @@ namespace GrandNocturne.Interaction
 
         [Header("Presentation")]
         [SerializeField] private InteractionUIController interactionUI;
+        [SerializeField] private PlayerObjectManipulation objectManipulation;
 
         private readonly Collider2D[] nearbyColliders = new Collider2D[24];
         private InputAction interactAction;
@@ -94,6 +95,7 @@ namespace GrandNocturne.Interaction
 
             Interactable closest = null;
             float closestDistanceSquared = float.PositiveInfinity;
+            int highestPriority = int.MinValue;
 
             for (int index = 0; index < count; index++)
             {
@@ -104,10 +106,12 @@ namespace GrandNocturne.Interaction
                 }
 
                 float distanceSquared = ((Vector2)candidate.transform.position - (Vector2)transform.position).sqrMagnitude;
-                if (distanceSquared < closestDistanceSquared)
+                if (candidate.InteractionPriority > highestPriority ||
+                    (candidate.InteractionPriority == highestPriority && distanceSquared < closestDistanceSquared))
                 {
                     closest = candidate;
                     closestDistanceSquared = distanceSquared;
+                    highestPriority = candidate.InteractionPriority;
                 }
             }
 
@@ -128,6 +132,7 @@ namespace GrandNocturne.Interaction
             }
 
             Interactable interactionTarget = currentInteractable;
+            objectManipulation?.ReleaseHeldObject(false);
             if (interactionTarget.TryInteract(transform.position))
             {
                 if (interactionTarget.ShowInspectionPanel)

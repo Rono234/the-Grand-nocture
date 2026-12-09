@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using GrandNocturne.Interaction;
 
 namespace GrandNocturne.Gameplay
 {
@@ -13,6 +14,7 @@ namespace GrandNocturne.Gameplay
 
         [Header("Movement")]
         [SerializeField, Min(0f)] private float moveSpeed = 4f;
+        [SerializeField] private PlayerObjectManipulation objectManipulation;
 
         private Rigidbody2D body;
         private InputAction moveAction;
@@ -52,7 +54,10 @@ namespace GrandNocturne.Gameplay
 
         private void FixedUpdate()
         {
-            body.MovePosition(body.position + moveInput * (moveSpeed * Time.fixedDeltaTime));
+            float multiplier = objectManipulation != null ? objectManipulation.MovementSpeedMultiplier : 1f;
+            Vector2 delta = moveInput * (moveSpeed * multiplier * Time.fixedDeltaTime);
+            if (objectManipulation != null) delta = objectManipulation.ConstrainMovement(delta);
+            body.MovePosition(body.position + delta);
         }
     }
 }

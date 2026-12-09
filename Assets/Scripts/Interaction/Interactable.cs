@@ -13,6 +13,8 @@ namespace GrandNocturne.Interaction
         [SerializeField] private string interactionPrompt = "Inspect";
         [SerializeField, TextArea(2, 6)] private string inspectionDescription = "There is nothing unusual here.";
         [SerializeField, Min(0.1f)] private float interactionRange = 1.75f;
+        [Tooltip("Higher-priority interactables are selected before overlapping lower-priority ones.")]
+        [SerializeField] private int interactionPriority;
         [SerializeField] private bool interactionEnabled = true;
         [SerializeField] private bool repeatable = true;
         [SerializeField] private bool showInspectionPanel = true;
@@ -27,6 +29,7 @@ namespace GrandNocturne.Interaction
         public string InteractionPrompt => interactionPrompt;
         public string InspectionDescription => inspectionDescription;
         public float InteractionRange => interactionRange;
+        public int InteractionPriority => interactionPriority;
         public bool InteractionEnabled => interactionEnabled;
         public bool Repeatable => repeatable;
         public bool ShowInspectionPanel => showInspectionPanel;

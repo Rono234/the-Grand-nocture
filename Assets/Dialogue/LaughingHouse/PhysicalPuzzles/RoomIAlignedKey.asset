@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a83368a52bd204658bb32cea56fd09f9, type: 3}
+  m_Name: RoomIAlignedKey
+  m_EditorClassIdentifier: Assembly-CSharp::GrandNocturne.Dialogue.DialogueSequence
+  dialogueId: dialogue.room1.aligned_key
+  entries:
+  - narration: 1
+    speakerName: 
+    text: The table within the reflection now occupied precisely the same position as the one before me.
+    portrait: {fileID: 0}
+    speakerNameColor: {r: 1, g: 1, b: 1, a: 1}
+    nextEntryIndex: -1
+    choices: []
+    completionEventId: 
+  - narration: 1
+    speakerName: 
+    text: For a moment, I could scarcely distinguish where one ended and the other began.
+    portrait: {fileID: 0}
+    speakerNameColor: {r: 1, g: 1, b: 1, a: 1}
+    nextEntryIndex: -1
+    choices: []
+    completionEventId: 
+  - narration: 0
+    speakerName: Vesper
+    text: There we are. A little adjustment in perspective makes all the difference, doesn't it?
+    portrait: {fileID: 0}
+    speakerNameColor: {r: 0.8392157, g: 0.15294118, b: 0.24313726, a: 1}
+    nextEntryIndex: -1
+    choices: []
+    completionEventId: 
+  - narration: 1
+    speakerName: 
+    text: The brass key shimmered within the glass. When I turned toward the table, it was there.
+    portrait: {fileID: 0}
+    speakerNameColor: {r: 1, g: 1, b: 1, a: 1}
+    nextEntryIndex: -1
+    choices: []
+    completionEventId: 
+  - narration: 0
+    speakerName: Vesper
+    text: Now, Professor. Did you uncover something that was already there, or did you put it there yourself?
+    portrait: {fileID: 0}
+    speakerNameColor: {r: 0.8392157, g: 0.15294118, b: 0.24313726, a: 1}
+    nextEntryIndex: -1
+    choices: []
+    completionEventId: room1.aligned_key_dialogue_complete
